@@ -169,7 +169,7 @@
 }
 
 .cards.flex .sidebarblock.card .title {
-  color: var(--color-white);
+  color: var(--card-title-color);
   font-style: normal;
   font-size: calc(16 / var(--rem-base) * 1rem);
   text-align: left;
@@ -183,7 +183,7 @@
 }
 
 .cards.flex .sidebarblock.card .title a {
-  color: var(--color-white);
+  color: inherit;
 }
 
 .cards.flex.products .sidebarblock.card.eattorney .title {
@@ -192,7 +192,6 @@
 
 .cards.flex.products .sidebarblock.card.ecourt .title {
   background-color: var(--color-jti-ecourt);
-  text-shadow: 0 0 3px var(--doc-font-color);
 }
 
 .cards.flex.products .sidebarblock.card.edefender .title {

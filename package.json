@@ -8,7 +8,10 @@
     "url": "https://gitlab.com/jtidocs/jti-antora-ui.git"
   },
   "engines": {
-    "node": ">= 16.0.0"
+    "node": ">= 18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/"
   },
   "browserslist": [
     "last 2 versions"

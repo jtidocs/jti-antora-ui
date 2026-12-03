@@ -105,7 +105,6 @@
   height: 1em;
   margin-right: -0.5rem;
   opacity: 0.75;
-  outline: none;
   padding: 0;
   position: sticky;
   top: calc((var(--nav-line-height) - 1 + 0.5) * 1rem);
@@ -161,14 +160,14 @@
 .nav-item-toggle {
   background: transparent url(../img/caret.svg) no-repeat center / 50%;
   border: none;
-  outline: none;
   line-height: inherit;
   padding: 0;
   position: absolute;
-  height: calc(var(--nav-line-height) * 1em);
-  width: calc(var(--nav-line-height) * 1em);
-  margin-top: -0.05em;
-  margin-left: calc(var(--nav-line-height) * -1em);
+  height: var(--nav-toggle-size);
+  width: var(--nav-toggle-size);
+  /* center on the first line of text, and grow leftward so the button never overlaps the link */
+  margin-top: calc((var(--nav-line-height) * 1em - var(--nav-toggle-size)) / 2);
+  margin-left: calc(var(--nav-toggle-size) * -1);
 }
 
 .nav-item.is-active > .nav-item-toggle {

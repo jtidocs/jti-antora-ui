@@ -1,4 +1,8 @@
 body {
+  /* keyboard focus indicator: a two-tone ring that is visible on any background */
+  --focus-ring-color: #2c2829; /* Carbon Black */
+  --focus-ring-halo: #fff;
+
   /* colors */
   --color-white: #fff;
   --color-always-white: #fff;
@@ -28,15 +32,22 @@ body {
   --color-jti-breaking: #ff6262; /* For Breaking Changes in the release notes */
 
   /* Tweaked variants for Title II */
-  --color-jti-jade-tweak: #49bc94;
+  --color-jti-jade-tweak: #308366; /* darkened for 4.5:1 with white text; brand jade is #33cc99 */
   --color-jti-royal-tweak: #2d4d92;
   --color-jti-triumph-tweak: #2673ba;
   --color-jti-plum-tweak: #811191;
+  --color-jti-ruby-tweak: #d61fa0; /* 4.6:1 with white text; plain ruby is 4.49:1 */
+
+  /* Card title text and the fixed (mode-independent) backgrounds that contrast with it.
+     Card title backgrounds stay the same in dark mode, so their text colors must too. */
+  --card-title-color: #fff;
+  --card-bg-dark-silver: #3f3b3c;
+  --card-bg-silver: #74767a; /* darkened from #8f9194 for 4.5:1 with white text */
 
   /* JTI product colors */
   --color-jti-eattorney: var(--color-jti-royal-tweak);
   --color-jti-ecourt: var(--color-jti-jade-tweak);
-  --color-jti-edefender: var(--color-jti-ruby);
+  --color-jti-edefender: var(--color-jti-ruby-tweak);
   --color-jti-eprosecutor: var(--color-jti-triumph-tweak);
   --color-jti-esupervision: var(--color-jti-plum-tweak);
 
@@ -48,10 +59,10 @@ body {
   /* Config guide topic grouping colors */
   --color-jti-config-automation: var(--color-jti-royal-tweak);
   --color-jti-config-case: var(--color-jti-triumph-tweak);
-  --color-jti-config-documents: var(--color-jti-ruby);
-  --color-jti-config-financial: var(--color-jti-dark-silver);
+  --color-jti-config-documents: var(--color-jti-ruby-tweak);
+  --color-jti-config-financial: var(--card-bg-dark-silver);
   --color-jti-config-screen: var(--color-jti-jade-tweak);
-  --color-jti-config-security: var(--color-jti-silver);
+  --color-jti-config-security: var(--card-bg-silver);
   --color-jti-config-system: var(--color-jti-plum-tweak);
   --color-jti-featured-bg: var(--color-jti-royal);
   --color-jti-featured: var(--color-white);
@@ -95,6 +106,7 @@ body {
   --nav-component-version-bg: var(--color-jti-glacier);
   --nav-component-version-border: var(--color-gray-10);
   --nav-line-height: 1.35;
+  --nav-toggle-size: max(24px, calc(var(--nav-line-height) * 1em)); /* WCAG 2.5.8 minimum target size */
   --nav-heading-font-color: var(--color-jti-carbon);
   --nav-muted-color: var(--color-gray-70);
   --nav-panel-divider-color: var(--color-smoke-90);
@@ -319,6 +331,9 @@ body {
 
 body.darkMode {
   color-scheme: dark;
+
+  --focus-ring-color: #fff;
+  --focus-ring-halo: #2c2829;
 
   /* colors */
   --color-smoke-10: #020202;

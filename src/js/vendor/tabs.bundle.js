@@ -29,6 +29,7 @@
         panel.setAttribute('role', 'tabpanel')
         var onClick = syncId === undefined ? activateTab : activateTabSync
         tab.addEventListener('click', onClick.bind({ tabs: tabs, tab: tab, panel: panel }))
+        tab.addEventListener('keydown', onKeydown.bind({ tablist: tablist, tab: tab }))
       })
       if (!tabs.closest('.tabpanel')) {
         forEach.call(tabs.querySelectorAll('.tabpanel table.tableblock'), function (table) {
@@ -76,6 +77,22 @@
     var hashIdx = loc.hash ? loc.href.indexOf('#') : -1
     if (~hashIdx) window.history.replaceState(null, '', loc.href.slice(0, hashIdx))
     e.preventDefault()
+  }
+
+  // Keyboard support for the ARIA tabs pattern: arrows, Home, and End move between tabs; Enter and Space activate.
+  function onKeydown (e) {
+    var tabs = Array.prototype.slice.call(this.tablist.querySelectorAll('[role="tab"]'))
+    var idx = tabs.indexOf(this.tab)
+    var target
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') target = tabs[(idx + 1) % tabs.length]
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') target = tabs[(idx - 1 + tabs.length) % tabs.length]
+    else if (e.key === 'Home') target = tabs[0]
+    else if (e.key === 'End') target = tabs[tabs.length - 1]
+    else if (e.key === 'Enter' || e.key === ' ') target = this.tab
+    else return
+    e.preventDefault()
+    target.focus()
+    target.click()
   }
 
   function activateTabSync (e) {

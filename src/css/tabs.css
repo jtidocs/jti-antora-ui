@@ -35,10 +35,6 @@
   border-top-right-radius: 0.25rem;
 }
 
-.tablist > ul li:focus-visible {
-  outline: none;
-}
-
 .tablist.ulist,
 .tablist.ulist > ul li {
   margin: 0;

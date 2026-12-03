@@ -15,7 +15,6 @@
   border-radius: 50%;
   cursor: pointer;
   inline-size: var(--size);
-  outline-offset: 5px;
   padding: 0;
   touch-action: manipulation;
 }

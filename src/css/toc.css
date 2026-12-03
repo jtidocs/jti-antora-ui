@@ -9,7 +9,7 @@
   font-family: var(--toc-font-family);
 }
 
-.toc .toc-menu h3 {
+.toc .toc-menu .toc-title {
   color: var(--toc-heading-font-color);
   font-size: calc(14 / var(--rem-base) * 1rem);
   font-weight: var(--body-font-weight-bold);
@@ -18,7 +18,7 @@
   padding-bottom: 0.25rem;
 }
 
-.toc.sidebar .toc-menu h3 {
+.toc.sidebar .toc-menu .toc-title {
   display: flex;
   flex-direction: column;
   height: 2.5rem;
@@ -51,7 +51,7 @@
 }
 
 @media screen and (min-width: 1024px) {
-  .toc .toc-menu h3 {
+  .toc .toc-menu .toc-title {
     font-size: calc(15 / var(--rem-base) * 1rem);
   }
 
@@ -90,7 +90,6 @@
 
 .sidebar.toc .toc-menu a {
   display: block;
-  outline: none;
 }
 
 .toc .toc-menu a:hover {

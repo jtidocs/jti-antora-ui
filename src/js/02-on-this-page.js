@@ -61,7 +61,8 @@
       node.remove()
     })
 
-    var title = document.createElement('h3')
+    var title = document.createElement('h2')
+    title.className = 'toc-title'
     title.textContent = sidebar.dataset.title || 'Contents'
     menu.appendChild(title)
     menu.appendChild(list)

@@ -9,6 +9,8 @@ Author Name
 :product: eDMV
 :page-no_dark_mode-off: true
 :x: ✔
+:page-role: rn
+:page-pfsixteen: yes
 
 [.workingtime]
 1 minute.
@@ -856,7 +858,7 @@ h|Total
 |===
 
 
-=== Small tables
+=== Single-row tables
 
 [.tablecontainer]
 --
@@ -1116,7 +1118,7 @@ A cloud-hosted version of eProsecutor, designed for smaller to mid-sized prosecu
 --
 
 
-[cols="a,a,a"]
+[.layout, cols="a,a,a"]
 |===
 | Product guides
 2+| User guides
@@ -1135,6 +1137,14 @@ A cloud-hosted version of eProsecutor, designed for smaller to mid-sized prosecu
 * no frame
 
 |===
+
+[.rn-featured]
+--
+A paragraph.
+
+[.featured]
+Another paragraph.
+--
 
 
 === Issues
@@ -1276,3 +1286,11 @@ C::
 Tab C
 --
 ====
+
+[.layout,cols="a,a"]
+|===
+|
+Layout-only cell one.
+|
+Layout-only cell two.
+|===

@@ -129,7 +129,6 @@ body.darkMode .navbar-brand a:hover svg .carbon { fill: var(--color-jti-carbon);
 .navbar-burger {
   background: none;
   border: none;
-  outline: none;
   line-height: 1;
   position: relative;
   width: 3rem;

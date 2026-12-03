@@ -1,0 +1,30 @@
+/* Keyboard focus indicator. Many controls remove the default outline, so restore a visible ring for keyboard users. */
+:is(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring-color) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--focus-ring-halo);
+}
+
+/* The search field shows focus on its container instead. */
+#search input:focus-visible {
+  outline: none !important;
+  box-shadow: none;
+}
+
+#search .content:focus-within {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+/* Visually hidden text that remains available to assistive technology. */
+.sr-only {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
